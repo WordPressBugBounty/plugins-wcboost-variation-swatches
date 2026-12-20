@@ -77,6 +77,10 @@ class Backup {
 			return;
 		}
 
+		if ( ! current_user_can( 'manage_woocommerce' ) ) { // phpcs:ignore WordPress.WP.Capabilities.Unknown -- WooCommerce capability.
+			return;
+		}
+
 		$backup = $this->get_backup_attributes();
 
 		if ( $backup && ! get_option( 'wcboost_variation_swatches_ignore_restore' ) ) {
@@ -114,6 +118,10 @@ class Backup {
 			return;
 		}
 
+		if ( ! current_user_can( 'manage_woocommerce' ) ) { // phpcs:ignore WordPress.WP.Capabilities.Unknown -- WooCommerce capability.
+			return;
+		}
+
 		if ( ! wp_verify_nonce( wp_unslash( $_GET['_wpnonce'] ), wp_unslash( $_GET['action'] ) ) ) { // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
 			return;
 		}
@@ -134,6 +142,10 @@ class Backup {
 	 */
 	public function handle_ignore_request() {
 		if ( ! isset( $_GET['action'] ) || ! isset( $_GET['_wpnonce'] ) || 'wcboost_variation_swatches_ignore_backup' !== $_GET['action'] ) {
+			return;
+		}
+
+		if ( ! current_user_can( 'manage_woocommerce' ) ) { // phpcs:ignore WordPress.WP.Capabilities.Unknown -- WooCommerce capability.
 			return;
 		}
 

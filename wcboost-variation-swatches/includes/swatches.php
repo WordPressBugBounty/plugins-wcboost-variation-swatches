@@ -119,7 +119,7 @@ class Swatches {
 
 		if ( empty( $options ) && ! empty( $attribute ) ) {
 			$attributes = $product->get_variation_attributes();
-			$options    = $attributes[ $attribute ];
+			$options    = $attributes[ $attribute ] ?? [];
 		}
 
 		if ( empty( $options ) ) {
@@ -302,7 +302,7 @@ class Swatches {
 			];
 
 			if ( Helper::is_default( $swatches_args['swatches_type'] ) ) {
-				$swatches_args['swatches_type']       = taxonomy_exists( $attribute ) ? Helper::get_attribute_taxonomy( $attribute )->attribute_type : 'select';
+				$swatches_args['swatches_type']       = $this->get_attribute_type( $attribute );
 				$swatches_args['swatches_attributes'] = [];
 
 				// Auto convert dropdowns to buttons.
@@ -318,7 +318,7 @@ class Swatches {
 			}
 		} else {
 			$swatches_args = [
-				'swatches_type'       => taxonomy_exists( $attribute ) ? Helper::get_attribute_taxonomy( $attribute )->attribute_type : 'select',
+				'swatches_type'       => $this->get_attribute_type( $attribute ),
 				'swatches_shape'      => Helper::get_settings( 'shape' ),
 				'swatches_size'       => '',
 				'swatches_attributes' => [],
@@ -334,6 +334,19 @@ class Swatches {
 		$swatches_args['swatches_image_size'] = $swatches_args['swatches_size'] ? $swatches_args['swatches_size'] : Helper::get_settings( 'size' );
 
 		return apply_filters( 'wcboost_variation_swatches_item_args', $swatches_args, $attribute, $product_id );
+	}
+
+	/**
+	 * Get the type of a global attribute, or "select" for custom attributes.
+	 *
+	 * @param string $attribute Attribute name.
+	 *
+	 * @return string
+	 */
+	protected function get_attribute_type( $attribute ) {
+		$taxonomy = taxonomy_exists( $attribute ) ? Helper::get_attribute_taxonomy( $attribute ) : null;
+
+		return ! empty( $taxonomy->attribute_type ) ? $taxonomy->attribute_type : 'select';
 	}
 
 	/**

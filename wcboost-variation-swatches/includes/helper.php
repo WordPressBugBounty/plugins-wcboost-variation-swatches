@@ -179,7 +179,7 @@ class Helper {
 				$new_img_path = $image_editor->generate_filename();
 
 				if ( is_wp_error( $image_editor->save( $new_img_path ) ) ) {
-					false;
+					return false;
 				}
 
 				if ( ! is_string( $new_img_path ) ) {

@@ -110,6 +110,10 @@ class Term_Meta {
 	public function enqueue_scripts() {
 		$screen = get_current_screen();
 
+		if ( ! $screen ) {
+			return;
+		}
+
 		if ( strpos( $screen->id, 'edit-pa_' ) === false && strpos( $screen->id, 'product' ) === false ) {
 			return;
 		}
@@ -294,6 +298,7 @@ class Term_Meta {
 		}
 
 		$attribute = ! empty( $_GET['taxonomy'] ) ? sanitize_text_field( wp_unslash( $_GET['taxonomy'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$attr      = null;
 
 		if ( $attribute ) {
 			$attr = Helper::get_attribute_taxonomy( $attribute );

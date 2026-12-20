@@ -260,6 +260,10 @@ class Settings {
 	 * @return string
 	 */
 	public function sanitize_size( $value ) {
+		if ( ! is_array( $value ) ) {
+			$value = [];
+		}
+
 		$width  = isset( $value['width'] ) ? $value['width'] : array_shift( $value );
 		$height = isset( $value['height'] ) ? $value['height'] : array_shift( $value );
 

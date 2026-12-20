@@ -2,16 +2,16 @@
 # This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: WCBoost - Variation Swatches 1.1.5\n"
+"Project-Id-Version: WCBoost - Variation Swatches 1.1.6\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wcboost-variation-swatches\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-13T09:32:50+00:00\n"
+"POT-Creation-Date: 2026-12-20T11:31:24+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 3.0.0-alpha-01b1b10\n"
+"X-Generator: WP-CLI 3.0.0-alpha-79914d9\n"
 "X-Domain: wcboost-variation-swatches\n"
 
 #. Plugin Name of the plugin
@@ -40,160 +40,164 @@ msgid "https://wcboost.com/"
 msgstr ""
 
 #. translators: %s is a datetime
-#: includes/admin/backup.php:89
+#: includes/admin/backup.php:93
 #, php-format
 msgid "Found a backup of your attributes type. This backup was generated at %s."
 msgstr ""
 
-#: includes/admin/backup.php:93
+#: includes/admin/backup.php:97
 msgid "Restore attributes"
 msgstr ""
 
-#: includes/admin/backup.php:94
+#: includes/admin/backup.php:98
 msgid "Ignore"
 msgstr ""
 
-#: includes/admin/backup.php:103
+#: includes/admin/backup.php:107
 msgid "All attribute types have been restored."
 msgstr ""
 
-#: includes/admin/backup.php:254
-#: includes/admin/backup.php:268
+#: includes/admin/backup.php:266
+#: includes/admin/backup.php:280
 #: includes/customizer/customizer.php:50
 msgid "Variation Swatches"
 msgstr ""
 
-#: includes/admin/backup.php:255
-#: includes/admin/backup.php:269
+#: includes/admin/backup.php:267
+#: includes/admin/backup.php:281
 msgid "Attributes Swatches"
 msgstr ""
 
 #. translators: %s: image URL
-#: includes/admin/backup.php:534
+#: includes/admin/backup.php:546
 #, php-format
 msgid "Not able to attach \"%s\"."
 msgstr ""
 
 #. translators: %s: image URL
-#: includes/admin/backup.php:543
+#: includes/admin/backup.php:555
 #, php-format
 msgid "Unable to use image \"%s\"."
 msgstr ""
 
-#: includes/admin/product-data.php:88
+#: includes/admin/product-data.php:87
 msgid "Select values"
 msgstr ""
 
-#: includes/admin/product-data.php:108
+#: includes/admin/product-data.php:107
 msgid "Select all"
 msgstr ""
 
-#: includes/admin/product-data.php:109
+#: includes/admin/product-data.php:108
 msgid "Select none"
 msgstr ""
 
-#: includes/admin/product-data.php:110
+#: includes/admin/product-data.php:109
 msgid "Add new"
 msgstr ""
 
-#: includes/admin/product-data.php:123
+#: includes/admin/product-data.php:122
 msgid "Swatches"
 msgstr ""
 
-#: includes/admin/product-data.php:170
+#: includes/admin/product-data.php:169
 msgid "Click to toggle"
 msgstr ""
 
-#: includes/admin/product-data.php:181
+#: includes/admin/product-data.php:180
 msgid "Type"
 msgstr ""
 
 #. translators: %s is attribute default type
-#: includes/admin/product-data.php:183
+#: includes/admin/product-data.php:182
 #, php-format
 msgid "The default type is: %s"
 msgstr ""
 
-#: includes/admin/product-data.php:185
-#: includes/admin/product-data.php:200
-#: includes/admin/product-data.php:214
+#: includes/admin/product-data.php:184
+#: includes/admin/product-data.php:199
+#: includes/admin/product-data.php:213
 msgid "Default"
 msgstr ""
 
-#: includes/admin/product-data.php:196
+#: includes/admin/product-data.php:195
 msgid "Shape"
 msgstr ""
 
 #. translators: %s is the default swatch shape
-#: includes/admin/product-data.php:198
+#: includes/admin/product-data.php:197
 #, php-format
 msgid "The default shape is: %s"
 msgstr ""
 
-#: includes/admin/product-data.php:211
+#: includes/admin/product-data.php:210
 msgid "Size"
 msgstr ""
 
-#: includes/admin/product-data.php:215
+#: includes/admin/product-data.php:214
 msgid "Custom"
 msgstr ""
 
-#: includes/admin/product-data.php:221
+#: includes/admin/product-data.php:220
 msgid "Width"
 msgstr ""
 
-#: includes/admin/product-data.php:222
+#: includes/admin/product-data.php:221
 msgid "Height"
 msgstr ""
 
-#: includes/admin/product-data.php:410
+#: includes/admin/product-data.php:422
 msgid "Wrong request"
 msgstr ""
 
-#: includes/admin/product-data.php:414
+#: includes/admin/product-data.php:426
 msgid "Not enough data"
 msgstr ""
 
-#: includes/admin/product-data.php:422
-msgid "Taxonomy is not exists"
+#: includes/admin/product-data.php:435
+msgid "Invalid product attribute"
 msgstr ""
 
-#: includes/admin/product-data.php:426
+#: includes/admin/product-data.php:442
+msgid "You are not allowed to add terms to this attribute"
+msgstr ""
+
+#: includes/admin/product-data.php:446
 msgid "This term is already exists"
 msgstr ""
 
-#: includes/admin/product-data.php:434
+#: includes/admin/product-data.php:454
 msgid "Added successfully"
 msgstr ""
 
-#: includes/admin/product-data.php:460
+#: includes/admin/product-data.php:480
 msgid "Close dialog"
 msgstr ""
 
-#: includes/admin/product-data.php:463
+#: includes/admin/product-data.php:483
 msgid "Add New Term"
 msgstr ""
 
-#: includes/admin/product-data.php:467
+#: includes/admin/product-data.php:487
 msgid "Name"
 msgstr ""
 
-#: includes/admin/product-data.php:476
+#: includes/admin/product-data.php:496
 #: includes/helper.php:35
 msgid "Color"
 msgstr ""
 
-#: includes/admin/product-data.php:483
+#: includes/admin/product-data.php:503
 #: includes/helper.php:36
 msgid "Image"
 msgstr ""
 
-#: includes/admin/product-data.php:490
+#: includes/admin/product-data.php:510
 #: includes/helper.php:37
 msgid "Label"
 msgstr ""
 
-#: includes/admin/product-data.php:502
+#: includes/admin/product-data.php:522
 msgid "Add New"
 msgstr ""
 
@@ -246,33 +250,33 @@ msgstr ""
 msgid "Blur & Slash"
 msgstr ""
 
-#: includes/admin/term-meta.php:142
-#: includes/admin/term-meta.php:168
+#: includes/admin/term-meta.php:146
+#: includes/admin/term-meta.php:172
 msgid "This data will be used for variation swatches of variable products."
 msgstr ""
 
-#: includes/admin/term-meta.php:183
+#: includes/admin/term-meta.php:187
 msgid "Swatches Color"
 msgstr ""
 
-#: includes/admin/term-meta.php:184
-#: includes/admin/term-meta.php:512
+#: includes/admin/term-meta.php:188
+#: includes/admin/term-meta.php:517
 msgid "Swatches Image"
 msgstr ""
 
-#: includes/admin/term-meta.php:185
+#: includes/admin/term-meta.php:189
 msgid "Swatches Label"
 msgstr ""
 
-#: includes/admin/term-meta.php:513
+#: includes/admin/term-meta.php:518
 msgid "Use image"
 msgstr ""
 
-#: includes/admin/term-meta.php:514
+#: includes/admin/term-meta.php:519
 msgid "Upload"
 msgstr ""
 
-#: includes/admin/term-meta.php:522
+#: includes/admin/term-meta.php:527
 msgid "Remove"
 msgstr ""
 

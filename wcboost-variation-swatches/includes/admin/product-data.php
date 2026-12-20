@@ -59,7 +59,6 @@ class Product_Data {
 
 		add_filter( 'woocommerce_product_data_tabs', [ $this, 'swatches_tab' ] );
 		add_action( 'woocommerce_product_data_panels', [ $this, 'swatches_panel' ] );
-		add_action( 'wp_ajax_product_meta_fields', [ $this, 'swatches_data_panel' ] );
 
 		add_action( 'woocommerce_process_product_meta', [ $this, 'process_product_swatches_meta' ] );
 
@@ -356,16 +355,29 @@ class Product_Data {
 		$data = [];
 
 		foreach ( $variation_swatches as $attribute_slug => $settings ) {
+			if ( ! is_array( $settings ) ) {
+				continue;
+			}
+
 			$data[ $attribute_slug ] = [
-				'type'        => Settings::instance()->sanitize_type( $settings['type'] ),
-				'shape'       => Settings::instance()->sanitize_shape( $settings['shape'] ),
-				'size'        => sanitize_text_field( $settings['size'] ),
-				'custom_size' => Settings::instance()->sanitize_size( $settings['custom_size'] ),
+				'type'        => Settings::instance()->sanitize_type( $settings['type'] ?? '' ),
+				'shape'       => Settings::instance()->sanitize_shape( $settings['shape'] ?? '' ),
+				'size'        => sanitize_text_field( $settings['size'] ?? '' ),
+				'custom_size' => Settings::instance()->sanitize_size( $settings['custom_size'] ?? [] ),
 				'swatches'    => [],
 			];
 
-			foreach ( $settings['swatches'] as $term_id => $swatches ) {
-				$data[ $attribute_slug ]['swatches'][ $term_id ] = array_map( 'sanitize_text_field', $swatches );
+			// Type, shape and size are saved above even when no swatch values are sent.
+			$swatches_data = $settings['swatches'] ?? [];
+
+			if ( ! is_array( $swatches_data ) ) {
+				$swatches_data = [];
+			}
+
+			foreach ( $swatches_data as $term_id => $swatches ) {
+				if ( is_array( $swatches ) ) {
+					$data[ $attribute_slug ]['swatches'][ $term_id ] = array_map( 'sanitize_text_field', $swatches );
+				}
 			}
 		}
 
@@ -418,8 +430,16 @@ class Product_Data {
 		$taxonomy = sanitize_text_field( wp_unslash( $_POST['attribute_taxonomy'] ) );
 		$type     = ! empty( $_POST['attribute_type'] ) ? sanitize_text_field( wp_unslash( $_POST['attribute_type'] ) ) : 'select';
 
-		if ( ! taxonomy_exists( $taxonomy ) ) {
-			wp_send_json_error( esc_html__( 'Taxonomy is not exists', 'wcboost-variation-swatches' ) );
+		// Only product attribute taxonomies (pa_*) can get new terms from this dialog.
+		if ( ! taxonomy_exists( $taxonomy ) || ! taxonomy_is_product_attribute( $taxonomy ) ) {
+			wp_send_json_error( esc_html__( 'Invalid product attribute', 'wcboost-variation-swatches' ) );
+		}
+
+		// Same check as WordPress uses when adding a term on the taxonomy screen.
+		$taxonomy_object = get_taxonomy( $taxonomy );
+
+		if ( ! $taxonomy_object || ! current_user_can( $taxonomy_object->cap->edit_terms ) ) {
+			wp_send_json_error( esc_html__( 'You are not allowed to add terms to this attribute', 'wcboost-variation-swatches' ) );
 		}
 
 		if ( term_exists( $name, $taxonomy ) ) {

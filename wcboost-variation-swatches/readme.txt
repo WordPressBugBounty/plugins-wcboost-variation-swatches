@@ -1,12 +1,12 @@
 === WCBoost - Variation Swatches ===
 Contributors: wcboost
 Tags: woocommerce, product attribute, product color, variation swatches, variable products
-Tested up to: 7.1
-Stable tag: 1.1.5
+Tested up to: 7.2
+Stable tag: 1.1.6
 Requires PHP: 7.0
 Requires at least: 4.5
 WC requires at least: 3.0.0
-WC tested up to: 11.1
+WC tested up to: 11.4
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -93,39 +93,23 @@ This plugin has all the features that other WooCommerce variation swatches plugi
   The plugin is lightweight and optimized for speed. The plugin does not load any unnecessary files or scripts, and uses caching and minification techniques to reduce the load time and bandwidth usage. The plugin also follows the WordPress coding standards and best practices, and ensures the security and stability of your website.
 
 
-== Unlock Premium Features to Elevate Your WooCommerce Store to New Level 🏆 ==
+== Pro features ==
 
-Upgrade to [WCBoost Variation Swatches PRO](https://wcboost.com/plugin/woocommerce-variation-swatches/) and unlock a treasure trove of advanced features and customization options to take your WooCommerce store to the next level. With the PRO version, you'll supercharge your product variation display capabilities and provide an unparalleled shopping experience for your customers.
+The free plugin adds swatches to single product pages. [WCBoost Variation Swatches Pro](https://wcboost.com/plugin/woocommerce-variation-swatches/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=pro-features&utm_content=intro) adds these features on top:
 
-- **Display swatches on catalog and singular pages**
+- **Swatches on shop and archive pages.** Show one attribute, all attributes or selected attributes on catalog pages, before or after the add to cart button. Swatches can also show on simple products that have the chosen attributes.
+- **Add to cart from archive pages.** Customers pick a variation on the shop, category or tag page and add it to the cart without opening the product page.
+- **Product image updates on archive pages.** The product image changes when a swatch is selected, and swatches can be selected on mouse hover.
+- **Swatch limit with a "+ more" link.** Show a set number of swatches on archive pages so long attribute lists stay tidy.
+- **Separate size and tooltip for archive swatches.** Set a different swatch size and turn on tooltips for catalog pages.
+- **Auto image swatches.** Turn dropdowns into image swatches using your variation images, with no images to upload per term.
+- **Dual-color and multi-color swatches.** Show several colors in one swatch, split vertically, horizontally or diagonally.
+- **Out-of-stock swatches display.** Disable out-of-stock options and choose how they look, while keeping them visible.
+- **Auto select.** Select the remaining attribute automatically when only one option is possible, or always select the first available option.
+- **Quick image update.** Update the product image as soon as a swatch is selected on the single product page.
+- **Premium support** and automatic updates with a license.
 
-  Besides the single product page, swatches are supported on the product catalog pages, such as the shop page. You can also choose to show swatches of simple products, if they have attributes you chosen.
-
-- **Allow purchasing variable products on archive pages**
-
-  You can enable your customers to buy variable products directly from the archive pages, such as shop, category, or tag pages. By enabling the swatches selection on the archive page, your potential customers can preview variations right on the archive page and add variations to the cart. This feature can help you increase your sales and conversions by reducing the number of clicks and page loads.
-
-- **Auto convert default dropdown into image swatches**
-
-  The plugin can automatically convert the default WooCommerce dropdowns to image swatches. It uses your variation images to create the swatches, so you don’t have to do any extra work.
-
-- **Create stunning dual-color and multi-color swatches**
-
-  You can easily create swatches that display multiple colors at once. Perfect for items like multi-colored shirts, patterned dresses, or gradient designs. Just pick the colors you want, and the plugin will display them in a split swatch. It helps your customers easily to see exactly what they’re getting.
-
-- **Show variation swatches in the desired position of archive pages**
-
-  You can choose where to display your swatches on archive pages, such as before or after the add to cart button.
-
-- **Limit the view if there are too many swatches**
-
-  You can set a limit on how many swatches to show on archive pages, and use a “show more” button to toggle the rest of the swatches. This will help you to avoid cluttering your pages with too many swatches, and improve the user experience.
-
-- **Disable out-of-stock swatches**
-
-  You can disable out-of-stock swatches but keep them visible on your product or archive pages. You can also customize the appearance and behavior of the out-of-stock swatches.
-
-
+[See all Pro features and pricing](https://wcboost.com/plugin/woocommerce-variation-swatches/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=pro-features&utm_content=cta)
 
 == Installation ==
 
@@ -189,6 +173,12 @@ WooCommerce has an option to hide out-of-stock products from the catalog, it wor
 1. Manage attribute swatches in each variable product
 
 == Changelog ==
+
+= 1.1.6 =
+* Security: Tighten permission checks when adding attribute terms from the product screen and when restoring the attribute types backup.
+* Fix PHP 8 errors and warnings caused by malformed product swatch data.
+* Fix rendering swatches for a taxonomy that is not a product attribute.
+* Remove an unused admin Ajax hook.
 
 = 1.1.5 =
 * Fix swatches not updating for option values containing quotes.

@@ -32,7 +32,7 @@ if ( ! $other_version_active ) {
 // Restore swatches attributes to standard select type.
 $table = $wpdb->prefix . 'woocommerce_attribute_taxonomies';
 
-if ( ! $other_version_active &&$wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $wpdb->esc_like( $table ) ) ) === $table ) { // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+if ( ! $other_version_active && $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $wpdb->esc_like( $table ) ) ) === $table ) { // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 	$update = "UPDATE `$table` SET `attribute_type` = 'select' WHERE `attribute_type` IN ('color', 'image', 'label', 'button')";
 	$wpdb->query( $update ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 
